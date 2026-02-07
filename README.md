@@ -6,43 +6,43 @@
 </p>
 
 <h1 align="center">🗳️ PILKETOS</h1>
-<h3 align="center">Sistem E-Voting Pemilihan Ketua OSIS</h3>
+<h3 align="center">Student Council Election E-Voting System</h3>
 
 <p align="center">
-  Aplikasi e-voting modern dengan fitur <strong>real-time live count</strong> untuk pemilihan Ketua & Wakil Ketua OSIS di sekolah.
+  A modern e-voting application with <strong>real-time live count</strong> feature for Student Council President & Vice President elections in schools.
 </p>
 
 ---
 
-## ✨ Fitur Utama
+## ✨ Key Features
 
-### 👤 Untuk Pemilih
-- 🔐 **Login Token Unik** - Setiap pemilih mendapat token sekali pakai
-- 🖼️ **Bilik Suara Digital** - Tampilan kandidat dengan foto & profil lengkap
-- 📋 **Lihat Visi Misi** - Modal popup untuk setiap paslon
-- ✅ **Coblos dengan Konfirmasi** - 2-step confirmation mencegah salah pilih
-- 🔒 **Keamanan Terjamin** - Satu token = satu suara, tidak bisa diulang
+### 👤 For Voters
+- 🔐 **Unique Token Login** - Each voter receives a one-time use token
+- 🖼️ **Digital Voting Booth** - Candidate cards with photos & complete profiles
+- 📋 **View Vision & Mission** - Modal popup for each candidate pair
+- ✅ **Vote with Confirmation** - 2-step confirmation prevents accidental votes
+- 🔒 **Guaranteed Security** - One token = one vote, cannot be repeated
 
-### 🛡️ Untuk Admin
-- 📊 **Dashboard Real-time** - Statistik partisipasi voting live
-- ⚡ **Quick Count Live** - Perolehan suara update otomatis via WebSocket
-- 👥 **Manajemen Kandidat** - CRUD lengkap dengan upload foto
-- 📝 **Manajemen Pemilih** - Kelola daftar voter & generate token
-- 🏆 **Hasil Final** - Rekap suara dengan penentuan pemenang
+### 🛡️ For Administrators
+- 📊 **Real-time Dashboard** - Live voting participation statistics
+- ⚡ **Live Quick Count** - Vote tallies auto-update via WebSocket
+- 👥 **Candidate Management** - Full CRUD with photo upload
+- 📝 **Voter Management** - Manage voter lists & generate tokens
+- 🏆 **Final Results** - Vote summary with winner determination
 
 ---
 
 ## 🖥️ Screenshots
 
 <details>
-<summary>📸 Lihat Screenshots</summary>
+<summary>📸 View Screenshots</summary>
 
-| Halaman | Deskripsi |
-|---------|-----------|
-| Login Voter | Halaman login dengan input token |
-| Bilik Suara | Tampilan kartu kandidat untuk dipilih |
-| Dashboard Admin | Statistik & quick count real-time |
-| Hasil Voting | Rekap final perolehan suara |
+| Page | Description |
+|------|-------------|
+| Voter Login | Login page with token input |
+| Voting Booth | Candidate cards for selection |
+| Admin Dashboard | Real-time statistics & quick count |
+| Voting Results | Final vote tally |
 
 </details>
 
@@ -54,13 +54,13 @@
 - PHP >= 8.1
 - MySQL/MariaDB
 - Composer
-- Node.js (untuk TailwindCSS build)
+- Node.js (for TailwindCSS build)
 
-### Instalasi
+### Installation
 
 ```bash
 # Clone repository
-git clone https://github.com/username/pilketos.git
+git clone https://github.com/rizkymfrz/pilketos.git
 cd pilketos
 
 # Install dependencies
@@ -69,29 +69,29 @@ composer install
 # Copy environment file
 cp env .env
 
-# Konfigurasi database di .env
+# Configure database in .env
 # database.default.hostname = localhost
 # database.default.database = pilketos
 # database.default.username = root
 # database.default.password = 
 
-# Jalankan migration
+# Run migrations
 php spark migrate
 
-# (Opsional) Jalankan seeder untuk data dummy
+# (Optional) Run seeders for dummy data
 php spark db:seed AdminSeeder
 php spark db:seed CandidateSeeder
 php spark db:seed VoterSeeder
 
-# Jalankan server
+# Start the server
 php spark serve
 ```
 
-Buka browser di `http://localhost:8080`
+Open browser at `http://localhost:8080`
 
 ---
 
-## 🗂️ Struktur Database
+## 🗂️ Database Schema
 
 ```
 ┌─────────────┐     ┌─────────────┐     ┌─────────────┐
@@ -122,7 +122,7 @@ Buka browser di `http://localhost:8080`
 
 ---
 
-## 🔧 Konfigurasi
+## 🔧 Configuration
 
 ### Environment Variables
 
@@ -136,7 +136,7 @@ database.default.database = pilketos
 database.default.username = root
 database.default.password = 
 
-# Pusher (untuk real-time)
+# Pusher (for real-time)
 PUSHER_APP_ID = your_app_id
 PUSHER_KEY = your_key
 PUSHER_SECRET = your_secret
@@ -144,62 +144,62 @@ PUSHER_CLUSTER = ap1
 ```
 
 ### Pusher Setup (Real-time)
-1. Buat akun di [Pusher](https://pusher.com/)
-2. Buat channel baru
-3. Copy credentials ke `.env`
+1. Create an account at [Pusher](https://pusher.com/)
+2. Create a new channel
+3. Copy credentials to `.env`
 
 ---
 
-## 📁 Struktur Folder
+## 📁 Folder Structure
 
 ```
 pilketos/
 ├── app/
 │   ├── Controllers/
-│   │   ├── AdminController.php    # Admin dashboard & auth
-│   │   ├── CandidateController.php # CRUD kandidat
-│   │   ├── VoteController.php     # Proses voting
-│   │   └── VoterController.php    # CRUD pemilih
+│   │   ├── AdminController.php     # Admin dashboard & auth
+│   │   ├── CandidateController.php # Candidate CRUD
+│   │   ├── VoteController.php      # Voting process
+│   │   └── VoterController.php     # Voter CRUD
 │   ├── Models/
 │   │   ├── AdminModel.php
 │   │   ├── CandidateModel.php
 │   │   ├── VoteModel.php
 │   │   └── VoterModel.php
 │   ├── Views/
-│   │   ├── admin/                 # Views admin panel
-│   │   ├── home/                  # Views voter (login, bilik suara)
-│   │   ├── components/            # Reusable UI components
-│   │   └── layout/                # Layout templates
+│   │   ├── admin/                  # Admin panel views
+│   │   ├── home/                   # Voter views (login, voting booth)
+│   │   ├── components/             # Reusable UI components
+│   │   └── layout/                 # Layout templates
 │   └── Libraries/
-│       └── PusherService.php      # Real-time broadcasting
+│       └── PusherService.php       # Real-time broadcasting
 ├── public/
-│   └── uploads/                   # Foto kandidat
+│   └── uploads/                    # Candidate photos
 └── ...
 ```
 
 ---
 
-## 🛡️ Keamanan
+## 🛡️ Security
 
-| Fitur | Deskripsi |
-|-------|-----------|
-| 🔑 **Token Unique** | Setiap pemilih punya token unik sekali pakai |
-| 🔒 **CSRF Protection** | Semua form dilindungi CSRF token |
-| 📍 **IP Tracking** | IP address dicatat saat voting |
-| 🔄 **DB Transaction** | Atomic operation mencegah race condition |
-| ⚠️ **Fraud Detection** | Cek double voting sebelum submit |
+| Feature | Description |
+|---------|-------------|
+| 🔑 **Unique Token** | Each voter has a unique one-time use token |
+| 🔒 **CSRF Protection** | All forms are protected with CSRF tokens |
+| 📍 **IP Tracking** | IP address is recorded during voting |
+| 🔄 **DB Transaction** | Atomic operations prevent race conditions |
+| ⚠️ **Fraud Detection** | Double voting check before submission |
 
 ---
 
-## 🤝 Kontribusi
+## 🤝 Contributing
 
-Kontribusi selalu welcome! Silakan:
+Contributions are always welcome! Please:
 
-1. Fork repository ini
-2. Buat branch fitur (`git checkout -b feature/AmazingFeature`)
-3. Commit perubahan (`git commit -m 'Add some AmazingFeature'`)
-4. Push ke branch (`git push origin feature/AmazingFeature`)
-5. Buat Pull Request
+1. Fork this repository
+2. Create a feature branch (`git checkout -b feature/AmazingFeature`)
+3. Commit your changes (`git commit -m 'Add some AmazingFeature'`)
+4. Push to the branch (`git push origin feature/AmazingFeature`)
+5. Open a Pull Request
 
 ---
 
@@ -209,9 +209,18 @@ Distributed under the MIT License. See `LICENSE` for more information.
 
 ---
 
-## 💬 Kontak
+## 👤 Author
 
-Jika ada pertanyaan atau saran, silakan buat issue di repository ini.
+**Rizky Maulana**
+- GitHub: [@rizkymfrz](https://github.com/rizkymfrz)
+- LinkedIn: [rizkymfrz](https://linkedin.com/in/rizkymfrz)
+- Email: rizkymfrz@gmail.com
+
+---
+
+## 💬 Contact
+
+If you have any questions or suggestions, feel free to create an issue in this repository.
 
 ---
 
